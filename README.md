@@ -45,6 +45,7 @@ As of this revision, the repository contains a working full-stack MVP: a React w
 | `docs/fullstack-mvp/TEAM_HANDOFF.md` | Per-area file guide, demo script, and known limits for the MVP. |
 | `docs/frontend-comparison.md` | Review of the two candidate frontends and the bugs found in this MVP. |
 | `docs/ProjectForge System Architecture.pdf` | Logical, Physical, and Development views (the same views as the SE Document). These predate the FastAPI decision. |
+| `docs/architecture/` | The **updated Physical View** (PNG for slides, SVG, and an editable `.drawio`), with what changed since Phase 3 and why, where each component runs, one request traced end to end, and the deployment strategy. |
 | `docs/jon-diagrams/` | Editable draw.io sources for Jon's cost and performance use-case and sequence diagrams. |
 | `docs/SupabaseScreenshot.png` | Table diagram of the old **prototype** schema in the hosted Supabase project. Superseded by `supabase/migrations/`. |
 | `docs/ForgeLogo.png` | Project logo. |
@@ -254,7 +255,7 @@ The SE Document lists **12 nonfunctional requirements**. `SE-NFR-xx` follows the
 
 **Decision (team, 2026-11-24): FastAPI stays as the application server.** PostgreSQL, hosted on Supabase in production, stays the database and the schema's source of truth. See `docs/decisions/001-hybrid-fastapi-supabase-architecture.md`.
 
-The Logical, Physical, and Development views in `docs/ProjectForge System Architecture.pdf` and the layered Architecture Diagram (Saaqib) were drawn for a Supabase-only design. Where they show Supabase Auth, PostgREST, Realtime, Storage, or Edge Functions, the FastAPI backend now provides that role. The diagrams need redrawing to match.
+The Logical, Physical, and Development views in `docs/ProjectForge System Architecture.pdf` and the layered Architecture Diagram (Saaqib) were drawn for a Supabase-only design. Where they show Supabase Auth, PostgREST, Realtime, Storage, or Edge Functions, the FastAPI backend now provides that role. The Physical View has been redrawn in [`docs/architecture/`](docs/architecture/README.md); the other diagrams still need redrawing to match.
 
 | Layer | Technology and responsibility |
 | --- | --- |
@@ -275,7 +276,7 @@ The Logical, Physical, and Development views in `docs/ProjectForge System Archit
 **Diagrams to redraw:**
 
 - Tyler's SEQ "Log in" and "Create account" show a "Django app". Redraw them against the FastAPI backend (`routers/auth.py`). Do not add Django.
-- The architecture views should show FastAPI between the web app and PostgreSQL.
+- The Development View and the layered Architecture Diagram should show FastAPI between the web app and PostgreSQL. (The Physical View is done: `docs/architecture/`.)
 
 **Sitemap:** Landing page → Sign up / Sign in → 2FA → Home/Dashboard, which links to:
 
@@ -334,6 +335,7 @@ CS3354_Team3_Project/
 │
 ├── docs/
 │   ├── ProjectForge System Architecture.pdf
+│   ├── architecture/              # Updated Physical View: PNG, SVG, editable .drawio, and what changed
 │   ├── jon-diagrams/              # Editable diagram sources (planned: docs/diagrams/<author>/)
 │   ├── decisions/                 # Architecture decision records (001–006)
 │   ├── fullstack-mvp/             # TEAM_HANDOFF.md: per-area files, tests, demo script, known limits
