@@ -13,6 +13,72 @@ ProjectForge is a project management web application for coordinating tasks, dea
   - Myoram Langwang
   - Aashwat Singh
 
+## Quick start
+
+How to install, configure, run, and test ProjectForge on one machine. The full details are in [Setup](#setup).
+
+**Software requirements and dependencies**
+
+- Python 3.13 for the backend, and Node.js 22 LTS with npm for the web app.
+- Backend libraries are listed in `backend/requirements.txt`, and web libraries in `web/package.json` and `web/package-lock.json`. See [Toolchain](#toolchain).
+- Optional: PostgreSQL 16, needed only for the 9 database-only tests and a PostgreSQL deployment. Docker is needed only to run the production image.
+
+**Install and configure**
+
+```bash
+cd backend
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+```bash
+cd web
+npm install
+```
+
+A local run needs no configuration. Optional settings go in `backend/.env`; copy the variable names from `backend/.env.example` (see [Setup](#setup)).
+
+**Run the application** (two terminals)
+
+```bash
+cd backend && source .venv/bin/activate && uvicorn app.main:app --port 8000
+```
+
+```bash
+cd web && npm run dev
+```
+
+Open http://localhost:5173. The login page lists the demo accounts, and the sidebar's role switcher signs in as Owner, Manager, or Member.
+
+**Run the test cases**
+
+```bash
+cd backend && source .venv/bin/activate && python -m pytest
+```
+
+```bash
+cd web && npm test
+```
+
+Browser test cases TC-01–TC-24 need a fresh demo database and the app running (steps above). Install the test browser once per machine, then run them:
+
+```bash
+cd web && npx playwright install chromium && npm run e2e
+```
+
+Every test case, with its input, expected result, actual result, and Pass/Fail status, is in [`docs/testing/TEST_CASES.md`](docs/testing/TEST_CASES.md), along with the latest results.
+
+**Database setup**
+
+- **Default (SQLite): none.** On first start the backend creates and seeds `backend/projectforge.db`. Stop the backend and delete that file to reset the demo data.
+- **PostgreSQL or Supabase:** apply `supabase/migrations/` in order, optionally load `supabase/seed.sql`, and set `DATABASE_URL` in `backend/.env`.
+
+**External services**
+
+- None are needed to run or test the app. `.ics` and `.xlsx` exports work offline.
+- Google Calendar and Outlook export need OAuth app credentials ([Calendar provider setup](#calendar-provider-setup-uc-14)).
+- Email (unlock links, deadline reminders) goes to an in-app development outbox, not SMTP.
+
 ## Start here: rules for contributors and AI agents
 
 This README is the single shared brief for every teammate working in this repository. Read the whole file before planning or writing code.
