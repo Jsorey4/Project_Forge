@@ -43,6 +43,8 @@ As of this revision, the repository contains a working full-stack MVP: a React w
 | `Dockerfile`, `docker-compose.yml`, `deploy/pi/`, `.dockerignore` | Single-container production image (built web app plus FastAPI), plus the Compose stack and update script for the Raspberry Pi. Proposed in ADR 006; the stack runs on the Pi and is reachable through the Cloudflare Tunnel. |
 | `docs/decisions/` | Architecture decision records (ADR 001–006). |
 | `docs/fullstack-mvp/TEAM_HANDOFF.md` | Per-area file guide, demo script, and known limits for the MVP. |
+| `docs/testing/TEST_CASES.md` | **Every test case and test script**: TC-01–TC-24 with input, expected result, actual result and Pass/Fail, the non-functional measurements, and how to run each suite. |
+| `web/e2e/` | Browser test cases TC-01–TC-24 and the non-functional measurements, run with Playwright (`npm run e2e`). |
 | `docs/frontend-comparison.md` | Review of the two candidate frontends and the bugs found in this MVP. |
 | `docs/ProjectForge System Architecture.pdf` | Logical, Physical, and Development views (the same views as the SE Document). These predate the FastAPI decision. |
 | `docs/architecture/` | The **updated Physical View** (PNG for slides, SVG, and an editable `.drawio`), with what changed since Phase 3 and why, where each component runs, one request traced end to end, and the deployment strategy. |
@@ -348,6 +350,7 @@ CS3354_Team3_Project/
 │   ├── vite.config.ts             # Dev server on 5173; forwards /api and /ws to the backend; Vitest config
 │   ├── tailwind.config.js
 │   ├── public/                    # Static files served as-is
+│   ├── e2e/                       # Browser test cases TC-01–TC-24 and NFR measurements (Playwright)
 │   └── src/
 │       ├── main.tsx               # Application entry point
 │       ├── index.css              # Tailwind layers, light/dark themes, color-blindness palettes
@@ -376,7 +379,7 @@ CS3354_Team3_Project/
     └── seed.sql                   # Fake development data only
 ```
 
-The web app and backend were built without some of the folders planned earlier: `web/src/styles/`, `web/e2e/`, `supabase/config.toml`, and `supabase/functions/`. Edge Functions are not used. `web/src/components/` now holds the shared `Select` and `Checkbox` (UI ideas ported from Preethi's frontend); use them instead of the native `<select>` and `type="checkbox"`.
+The web app and backend were built without some of the folders planned earlier: `web/src/styles/`, `supabase/config.toml`, and `supabase/functions/`. Edge Functions are not used. `web/src/components/` now holds the shared `Select` and `Checkbox` (UI ideas ported from Preethi's frontend); use them instead of the native `<select>` and `type="checkbox"`.
 
 ### Pages
 
@@ -454,14 +457,14 @@ What the code uses today. Record any change here.
 - **Web:**
   - Node.js 22 LTS (recommended; see Setup) and npm (commit `package-lock.json`).
   - Vite 5, React 18, TypeScript (strict mode), React Router 6, and Tailwind CSS 3.
-  - Vitest for unit tests.
+  - Vitest for unit tests; Playwright 1.63 (Chromium) for the browser test cases in `web/e2e/`.
 - **Backend:**
   - Python 3.13 with FastAPI, Uvicorn, SQLAlchemy 2, and Pydantic 2.
   - passlib/bcrypt, PyJWT, pyotp, nh3, and openpyxl.
   - psycopg 3 for PostgreSQL.
   - httpx for OAuth and calendar calls, and pytest and httpx for tests.
 - **Database:** PostgreSQL 16 (hosted on Supabase in production); SQLite for local demos and tests.
-- **Planned:** React Testing Library and Playwright, ESLint and Prettier, and CI.
+- **Planned:** React Testing Library, ESLint and Prettier, and CI.
 
 ## Setup
 
@@ -561,6 +564,12 @@ cd backend && python -m pytest
 
 ```bash
 cd web && npm test
+```
+
+Browser test cases TC-01–TC-24 (needs a fresh demo database and the app running; once per machine: `npx playwright install chromium`). Steps, every test case and the latest results are in [`docs/testing/TEST_CASES.md`](docs/testing/TEST_CASES.md):
+
+```bash
+cd web && npm run e2e
 ```
 
 ```bash

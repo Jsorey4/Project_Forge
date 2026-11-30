@@ -17,6 +17,7 @@ web/node_modules/
 web/dist/
 web/*.tsbuildinfo
 web/.vite/
+web/e2e/results/
 backend/*.db.bak-*
 
 #APIs
